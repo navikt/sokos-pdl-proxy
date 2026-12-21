@@ -29,8 +29,8 @@ val logstashVersion = "9.0"
 val micrometerVersion = "1.18.0"
 val kotlinLoggingVersion = "3.0.5"
 val natpryceVersion = "1.6.10.0"
-val mockkVersion = "1.14.12"
-val graphqlClientVersion = "11.0.0"
+val mockkVersion = "1.14.13"
+val graphqlClientVersion = "11.1.0"
 val swaggerRequestValidatorVersion = "2.46.1"
 val mockOAuth2ServerVersion = "7.0.1"
 val kotestVersion = "6.2.7"
@@ -84,7 +84,7 @@ dependencies {
     }
 
     // Sårbarheter
-    implementation(platform("io.netty:netty-bom:4.2.21.Final")) {
+    implementation(platform("io.netty:netty-bom:4.2.22.Final")) {
         because("Align Netty modules on the latest stable patch release")
     }
 
@@ -93,11 +93,11 @@ dependencies {
             because("GHSA-xxph-c9ww-hj94 affects Guava versions before 33.7.2")
         }
         listOf("implementation", "graphqlClient", "graphqlGraalVM", "graphqlSDL").forEach { configuration ->
-            add(configuration, "tools.jackson.core:jackson-databind:3.3.0") {
+            add(configuration, "tools.jackson.core:jackson-databind:3.3.1") {
                 because("Multiple versions of jackson-databind has vulnerable dependencies. Affected version >= 3.2.0, <= 3.2.2")
             }
         }
-        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0") {
+        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1") {
             because("Multiple versions of jackson-databind has vulnerable dependencies. Affected version >= 2.22.0, < 2.22.2")
         }
     }
